@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Events</title>
+    <style>
+        body {
+            background-color: blue;
+            text-align: center;
+        }
+
+        button {
+            font-size: 40px;
+            padding: 20px 20px;
+            margin: 40px;
+        }
+        
+        div {
+            height: 75vh;
+        }
+    </style>
+</head>
+<body>
+    <button id="button">Click Me! 😊</button>
+    <div id="mouseArea"></div>
+
+    <script>
+        button = document.getElementById("button");
+        mouseArea = document.getElementById("mouseArea");
+
+        button.addEventListener("mouseover", function() {
+            button.textContent = "Do not click me! 😠";
+            button.style.backgroundColor = "yellow";
+        });
+
+        button.addEventListener("click", function() {
+            button.textContent = "Ouch! 🤕";
+            button.style.backgroundColor = "red";
+        });
+
+        button.addEventListener("mouseleave", function() {
+            button.textContent = "Phew! 😌";
+            button.style.backgroundColor = "lightgreen";
+        });
+
+        button.addEventListener("dblclick", function() {
+            button.textContent = "Double trouble! 🤩";
+            button.style.backgroundColor = "pink";
+        });
+
+        mouseArea.addEventListener("mousemove", function(event) {
+            button.textContent = "I see you! 👀";
+            button.style.backgroundColor = "lightblue";       
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+</head>
+ <script>
+        bill = prompt("Enter the bill amount:");
+         do {
+            if (bill == null || bill == "" || bill == 0) {
+                bill = prompt("Please enter a valid amount greater than zero:")
+            } else if (bill < 0) {
+                bill = prompt("Negative amounts are not allowed. Please enter a valid bill amount:")
+            } else if (isNaN(Number(bill))) {
+                bill = prompt("Invalid input. Please enter a numeric bill amount:")
+            }
+        } while (bill == null || 
+                bill == "" ||  
+                bill == 0 || 
+                bill < 0 ||
+                isNaN(Number(bill)))
+
+        bill = parseFloat(bill);
+        tip = bill * 0.10;
+
+        console.log("For a bill of $" + bill.toFixed(2) + ", the tip should be $" + tip.toFixed(2) + ".");
+        document.write("<p>For a bill of $" + bill.toFixed(2) + ", the tip should be $" + tip.toFixed(2) + ".</p>");
+</script>
+</html>
