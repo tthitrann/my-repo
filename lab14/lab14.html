@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Random User Generator</title>
+    <style>
+        body {
+            background-color: lightgray;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+        }
+
+        .profile {
+            text-align: center;
+            margin: 20px;
+        }
+
+        img {
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="profile"></div>
+    <script>
+        const url = "https://randomuser.me/api/";
+        function fetchUser() {
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    user = data.results[0];
+                    picture = user.picture.large;
+                    name = user.name.first + " " + user.name.last;
+                    email = user.email;
+                    phone = user.phone;
+
+                    document.getElementById("profile").innerHTML = `
+                        <img src="${picture}" alt="User Picture">
+                        <p>Name: ${name}</p>
+                        <p>Email: ${email}</p>
+                        <p>Phone: ${phone}</p>
+                    `;
+                })
+                .catch(error => console.log(error));
+        }
+        fetchUser();
+    </script>
+    <button onclick="fetchUser()">Generate Profile</button>
+</body>
+</html>

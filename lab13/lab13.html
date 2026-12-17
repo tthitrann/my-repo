@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays and Objects</title>
+    <style>
+        .answer {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Arrays and Objects</h1>
+
+    <script>
+        let products = [
+            {name: "Laptop", price: 850, category: "Electronics"},
+            {name: "Notebook", price: 5, category: "School Supplies"},
+            {name: "Headphones", price: 45, category: "Electronics"},
+            {name: "Backpack", price: 35, category: "School Supplies"},
+            {name: "Monitor", price: 220, category: "Electronics"}
+        ];
+    </script>
+
+    <h2>Task 1: Accessing Arrays and Objects</h2>
+    <p>1. Print the name of the first product.</p>
+    <script>
+        document.write("<span class='answer'>" + products[0].name + "</span>");
+    </script>
+    <p>2. Print the price of the first Monitor.</p>
+    <script>
+        monitor = products.find(product => product.name === "Monitor");
+        document.write("<span class='answer'>$" + monitor.price + "</span>");
+    </script>
+
+    <h2>Task 2: Using for...of</h2>
+    <p>Use a for...of loop to print the name of each product.</p>
+    <script>
+        for (const product of products) {
+            document.write("<span class='answer'>" + product.name + "</span><br>");
+        }
+    </script>
+
+    <h2>Task 3: Using forEach()</h2>
+    <p>Use forEach() to print the name and price of every product in this format: <br>
+    &emsp;Laptop: $850 <br>
+    &emsp;Notebook: $5 <br>
+    Continue for all products.</p>
+    <script>
+        products.forEach(product => {
+            document.write("<span class='answer'>" + product.name + ": $" + product.price + "</span><br>");
+        });
+    </script>
+
+    <h2>Task 4: Using find()</h2>
+    <p>Use find() to locate the product named Backpack. Print its name and price.</p>
+    <script>
+        backpack = products.find(product => product.name === "Backpack");
+        document.write("<span class='answer'>Name: " + backpack.name + "</span><br>");
+        document.write("<span class='answer'>Price: $" + backpack.price + "</span><br>");
+    </script>
+
+    <h2>Task 5: Using filter()</h2>
+    <p>Use filter() to create a new array containing products in the Electronics category. Print the resulting array.</p>
+    <script>
+        electronics = products.filter(product => product.category === "Electronics");
+        electronics.forEach(product => {
+            document.write("<span class='answer'>" + product.name + "</span><br>");
+        });
+    </script>
+</body>
+</html>
